@@ -1,0 +1,7 @@
+Jawaban untuk checkpoint 6,7 dan 8
+
+- Request jaringan tidak boleh dijalankan langsung di Main Thread karena akan menghambat tampilan dan membuat aplikasi jadi lambat atau tidak responsive. Oleh karena itu, request jaringan sebaiknya dijalankan di Background Thread agar proses pengambilan data tidak mengganggu interaksi pengguna. Kemudian untuk callback onResponse() berjalan di Background Thread, karena jika hasil respon ingin ditampilkan ke layer, proses pembaruan UI harus dipindahkan ke Main Thread agar tetap berjalan dengan baik.
+
+- Untuk menampilkan film pada urutan ke-101 hingga ke-125, digunakan nilai limit sebesar 25 dan offset sebesar 100. Pengaturan tersebut memungkinkan aplikasi mengambil 25 data film, dimulai dari data ke-101, sehingga data yang ditampilkan merupakan bagian dari halaman ke-5.
+
+- Ketiga atribut tersebut dibuat nullable karena data yang diterima dari API tidak selalu memiliki informasi yang lengkap. Dengan menggunakan tipe nullable, aplikasi tetap dapat memproses data film meskipun beberapa atribut tidak memiliki nilai, sehingga dapat menghindari kesalahan saat pengambilan data. Sebagai contoh, atribut `tagline` memungkinkan bernilai kosong karena tidak semua film memiliki tagline atau slogan. Oleh karena itu, atribut tersebut perlu menggunakan tipe nullable agar aplikasi dapat menangani kondisi tersebut dengan baik.
